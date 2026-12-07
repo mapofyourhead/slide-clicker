@@ -1,20 +1,18 @@
 # Slide Clicker
 
-A three-button presentation remote built with an ESP32-S3 NeuroBoard. It connects to a computer as a Bluetooth Low Energy (BLE) keyboard and sends shortcuts for Google Slides on Windows.
+A three-button presentation remote built with an ESP32-S3 NeuroBoard. It connects to a computer as a Bluetooth Low Energy (BLE) keyboard and sends shortcuts for Microsoft PowerPoint on Windows.
 
-**Bluetooth is the main version of this project**, on the `bluetooth` branch. The `usb` branch preserves the earlier wired USB keyboard version. The branches have different firmware and configuration files.
+This branch, `pptx`, configures the Bluetooth remote for Microsoft PowerPoint. The `bluetooth` branch has the Google Slides controls, and the `usb` branch preserves the earlier wired USB keyboard version. The branches have different firmware and configuration files.
 
 ## Controls
 
 | Button | GPIO | Short press | Hold for 700 ms |
 | --- | --- | --- | --- |
 | Left | 7 | Previous slide: Left Arrow | First slide: Home |
-| Middle | 6 | Start slideshow: Ctrl+F5 | Show/clear black screen: B |
-| Right | 5 | Next slide: Right Arrow | Activate focused item: Enter |
+| Middle | 6 | Start slideshow from beginning: F5 | Show/clear black screen: B |
+| Right | 5 | Next slide: Right Arrow | Last slide: End |
 
-Keep the Google Slides window selected. First-slide navigation and the black-screen action are intended for presentation mode. The middle short press starts presentation mode from the editor.
-
-The right hold sends **Enter**, not a mouse click. A link, video, or control must already have keyboard focus for Enter to activate it. The clicker cannot automatically find media on the slide. Other presentation apps may need different shortcuts.
+Keep the PowerPoint window selected. First-slide navigation, last-slide navigation, and the black-screen action are intended for presentation mode. The middle short press starts the slide show from the beginning with **F5**.
 
 A short press triggers when the button is released. A hold triggers once after 700 ms and does not also trigger the short action on release. Button inputs are debounced for 30 ms to avoid counting contact bounce as extra presses.
 
@@ -49,10 +47,10 @@ The firmware is written in **C++ with the Arduino framework** and built using **
 
 1. Install VS Code and the PlatformIO IDE extension.
 2. Clone the repository and open its project folder.
-3. Select the main Bluetooth version:
+3. Select the PowerPoint Bluetooth version:
 
    ```powershell
-   git switch bluetooth
+   git switch pptx
    ```
 
 4. Install the custom `NeuroBoardS3` board definition if it is not already available. The current project relies on `NeuroBoardS3.json` in PlatformIO's user `boards` directory, typically `%USERPROFILE%\.platformio\boards\` on Windows. This definition is **not bundled in this repository**. The board's upstream definition is available in the [ECE NeuroBoard-S3 repository](https://github.com/ECE-Ecole-Ingenieurs/elec-carte-neuroboard-s3/blob/main/software/NeuroBoardS3.json).
@@ -71,7 +69,7 @@ The project targets `board = NeuroBoardS3` with `framework = arduino`. Developme
 1. After uploading, press **RST once without holding BOOT** if the program does not start automatically.
 2. Open the computer's Bluetooth **Add device** screen.
 3. Select **Slide Clicker** and complete pairing. The firmware uses pairing without PIN entry and requests bonding to save pairing credentials.
-4. Open Google Slides, select its window, and test the controls.
+4. Open a PowerPoint presentation, select its window, and test the controls.
 
 No Wi-Fi network, internet connection, or receiver is required for the Bluetooth connection. The firmware resumes advertising after disconnection. Button actions while disconnected are discarded instead of being queued.
 
@@ -143,7 +141,7 @@ git switch usb
 
 Build and upload that branch to use the wired USB keyboard. Its controls reflect the earlier implementation and may differ from the Bluetooth version as the project evolves.
 
-To return to Bluetooth:
+To return to the Google Slides Bluetooth version:
 
 ```powershell
 git switch bluetooth

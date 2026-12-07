@@ -10,9 +10,8 @@ constexpr uint8_t KEY_LEFT_ARROW = 0x50;
 constexpr uint8_t KEY_RIGHT_ARROW = 0x4F;
 constexpr uint8_t KEY_F5 = 0x3E;
 constexpr uint8_t KEY_HOME = 0x4A;
-constexpr uint8_t KEY_RETURN = 0x28;
+constexpr uint8_t KEY_END = 0x4D;
 constexpr uint8_t KEY_B = 0x05;
-constexpr uint8_t CTRL_MODIFIER = 0x01;
 
 // Keeps the Bluetooth protocol details separate from the button logic.
 class BluetoothKeyboard {

@@ -21,11 +21,11 @@ struct Button {
 Button buttons[] = {
     {7, "Previous slide", KEY_LEFT_ARROW},
     {6, "Start slideshow", KEY_F5},
-    {5, "Next slide", KEY_RIGHT_ARROW},
+    {5, "Next slide", KEY_RETURN},
 };
 
 void startSlideshow() {
-  keyboard.write(KEY_F5, CTRL_MODIFIER);
+  keyboard.write(KEY_F5);
 }
 
 void shortPress(const Button &button) {
@@ -47,9 +47,8 @@ void longPress(const Button &button) {
     keyboard.write(KEY_B);
     Serial.println("Toggle black screen");
   } else {
-    // Activates a focused link/control or selected video, not an arbitrary item.
-    keyboard.write(KEY_RETURN);
-    Serial.println("Activate focused link/video (Enter)");
+    keyboard.write(KEY_END);
+    Serial.println("Last slide");
   }
 }
 
